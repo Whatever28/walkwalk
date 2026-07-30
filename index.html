@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пойдём погуляем? 🍃</title>
+<meta name="description" content="Маленький сайт с одним простым предложением.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main class="card" id="card">
+
+  <!-- 1. вопрос -->
+  <section class="screen is-active" id="s-ask">
+    <div class="photo photo--cat">
+      <img src="1.jpg" alt="" onerror="this.closest('.photo').remove()">
+    </div>
+
+    <h1 class="title" data-t="ask.title"></h1>
+    <p class="sub" data-t="ask.sub"></p>
+
+    <div class="choices">
+      <button class="btn btn--yes" id="yesBtn" type="button" data-t="ask.yes"></button>
+      <span class="no-zone" id="noZone">
+        <button class="btn btn--no" id="noBtn" type="button" data-t="ask.no"></button>
+      </span>
+    </div>
+  </section>
+
+  <!-- 2. реакция -->
+  <section class="screen" id="s-yay">
+    <div class="photo photo--face">
+      <img src="2.jpg" alt="" onerror="this.closest('.photo').remove()">
+    </div>
+
+    <h1 class="title title--shout" data-t="yay.title"></h1>
+    <p class="sub" data-t="yay.sub"></p>
+    <button class="btn btn--yes" type="button" data-go="s-when" data-t="yay.cta"></button>
+  </section>
+
+  <!-- 3. когда -->
+  <section class="screen" id="s-when">
+    <h1 class="title" data-t="when.title"></h1>
+    <p class="sub" data-t="when.sub"></p>
+
+    <div class="field">
+      <label class="label" for="daySel" data-t="when.dayLabel"></label>
+      <div class="select-wrap">
+        <select class="select" id="daySel"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="timeSel" data-t="when.timeLabel"></label>
+      <div class="select-wrap">
+        <select class="select" id="timeSel"></select>
+      </div>
+    </div>
+
+    <p class="hint" id="whenErr" role="alert"></p>
+    <button class="btn btn--yes btn--wide" type="button" id="whenNext" data-t="when.cta"></button>
+  </section>
+
+  <!-- 4. еда -->
+  <section class="screen" id="s-food">
+    <h1 class="title" data-t="food.title"></h1>
+    <p class="sub" data-t="food.sub"></p>
+
+    <div class="foods" id="foods" role="radiogroup" aria-label="варианты"></div>
+
+    <p class="hint" id="foodErr" role="alert"></p>
+    <button class="btn btn--yes btn--wide" type="button" id="foodNext" data-t="food.cta"></button>
+  </section>
+
+  <!-- 5. финал -->
+  <section class="screen" id="s-done">
+    <div class="photo photo--flower">
+      <img src="3.jpg" alt="" onerror="this.closest('.photo').remove()">
+    </div>
+
+    <h1 class="title title--note" id="doneTitle"></h1>
+    <p class="summary" id="doneSummary"></p>
+    <div class="beats" aria-hidden="true"><span>•</span><span>•</span><span>•</span></div>
+    <p class="fine" data-t="done.fine"></p>
+    <button class="link-btn" type="button" id="restart" data-t="done.again"></button>
+  </section>
+
+  <div class="steps" id="steps" aria-hidden="true"></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
